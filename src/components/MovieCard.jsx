@@ -1,9 +1,11 @@
 // ============================================================
 // components/MovieCard.jsx — Carte individuelle d'un film
+// Cliquable : redirige vers /movie/:id via React Router
 // Affiche : affiche, titre, description, note étoilée
 // ============================================================
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom"; // Import du composant Link
 
 /**
  * Génère les étoiles en fonction de la note (sur 10)
@@ -40,13 +42,15 @@ const MovieCard = ({ movie }) => {
   const handleImgError = () => setImgError(true);
 
   return (
-    <div className="movie-card">
+    // Link remplace <a href> : navigation sans rechargement de page
+    // to="/movie/1" → route dynamique définie dans App.jsx
+    <Link to={`/movie/${movie.id}`} className="movie-card" style={{ textDecoration: "none" }}>
       {/* --- Affiche du film --- */}
       <div className="movie-card__poster-wrapper">
         {imgError ? (
           // Placeholder si l'image ne charge pas
           <div className="movie-card__poster-placeholder">
-            <span>🎬</span>
+            <span></span>
             <p>Affiche indisponible</p>
           </div>
         ) : (
@@ -61,7 +65,7 @@ const MovieCard = ({ movie }) => {
 
         {/* Badge de note superposé sur l'affiche */}
         <div className="movie-card__badge">
-           {movie.rating.toFixed(1)}
+          {movie.rating.toFixed(1)}
         </div>
       </div>
 
@@ -75,7 +79,7 @@ const MovieCard = ({ movie }) => {
         {/* Description tronquée */}
         <p className="movie-card__description">{movie.description}</p>
       </div>
-    </div>
+    </Link>
   );
 };
 
